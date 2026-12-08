@@ -1,0 +1,17 @@
+{
+  "name": "sni-tls-h2-pool-chaos-validator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Real local TLS/HTTP-2 SNI identity pool, rotation and chaos validator",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "chaos": "node scripts/chaos.mjs --rounds 3 --concurrency 48 --output artifacts/chaos-report.json",
+    "chaos:quick": "node scripts/chaos.mjs --quick --output artifacts/chaos-quick.json",
+    "report": "node scripts/chaos.mjs --rounds 5 --concurrency 64 --output artifacts/chaos-report.json"
+  },
+  "license": "MIT"
+}
